@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qualia Viewer — 他人眼中的世界</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+    <header class="header">
+        <h1 class="title">Qualia Viewer</h1>
+        <p class="subtitle">旋转 RGB 色彩空间立方体，窥见他人眼中的世界</p>
+        <div class="upload-area" id="uploadArea">
+            <button class="upload-btn" id="uploadBtn">📷 上传图片</button>
+            <span class="upload-hint">或拖拽图片到此处</span>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="panel panel-left">
+            <h2 class="panel-title">你的世界</h2>
+            <div class="canvas-container" id="originalContainer">
+                <canvas id="originalCanvas"></canvas>
+                <p class="placeholder" id="leftPlaceholder">等待上传图片…</p>
+            </div>
+            <div class="resize-handle"></div>
+        </section>
+
+        <section class="panel panel-center">
+            <h2 class="panel-title">色彩空间变换</h2>
+            <div class="cube-row">
+                <div class="cube-container" id="cubeContainer">
+                    <p class="placeholder" id="cubePlaceholder">加载中…</p>
+                </div>
+                <div class="dials" id="dialControls">
+                    <div class="dial-group">
+                        <span class="dial-label label-gb">G-B</span>
+                        <div class="dial-wheel" id="dialR" data-axis="x">
+                            <div class="dial-ring">
+                                <div class="dial-dot dot-gb"></div>
+                            </div>
+                        </div>
+                        <span class="dial-value" id="dialValueR">0°</span>
+                    </div>
+                    <div class="dial-group">
+                        <span class="dial-label label-rb">R-B</span>
+                        <div class="dial-wheel" id="dialG" data-axis="y">
+                            <div class="dial-ring">
+                                <div class="dial-dot dot-rb"></div>
+                            </div>
+                        </div>
+                        <span class="dial-value" id="dialValueG">0°</span>
+                    </div>
+                    <div class="dial-group">
+                        <span class="dial-label label-rg">R-G</span>
+                        <div class="dial-wheel" id="dialB" data-axis="z">
+                            <div class="dial-ring">
+                                <div class="dial-dot dot-rg"></div>
+                            </div>
+                        </div>
+                        <span class="dial-value" id="dialValueB">0°</span>
+                    </div>
+                </div>
+            </div>
+            <div class="matrix-display" id="matrixDisplay">
+                <div class="matrix-row">
+                    <span class="matrix-cell" id="m00"><span class="mf">cK·cL</span><span class="mv">1.00</span></span>
+                    <span class="matrix-cell" id="m01"><span class="mf">sJ·sK·cL−cJ·sL</span><span
+                            class="mv">0.00</span></span>
+                    <span class="matrix-cell" id="m02"><span class="mf">cJ·sK·cL+sJ·sL</span><span
+                            class="mv">0.00</span></span>
+                </div>
+                <div class="matrix-row">
+                    <span class="matrix-cell" id="m10"><span class="mf">cK·sL</span><span class="mv">0.00</span></span>
+                    <span class="matrix-cell" id="m11"><span class="mf">sJ·sK·sL+cJ·cL</span><span
+                            class="mv">1.00</span></span>
+                    <span class="matrix-cell" id="m12"><span class="mf">cJ·sK·sL−sJ·cL</span><span
+                            class="mv">0.00</span></span>
+                </div>
+                <div class="matrix-row">
+                    <span class="matrix-cell" id="m20"><span class="mf">−sK</span><span class="mv">0.00</span></span>
+                    <span class="matrix-cell" id="m21"><span class="mf">sJ·cK</span><span class="mv">0.00</span></span>
+                    <span class="matrix-cell" id="m22"><span class="mf">cJ·cK</span><span class="mv">1.00</span></span>
+                </div>
+            </div>
+            <p class="cube-hint">🖱 拖拽旋转 &nbsp;|&nbsp; 双击重置</p>
+            <div class="resize-handle"></div>
+        </section>
+
+        <section class="panel panel-right">
+            <h2 class="panel-title">他人的 Qualia</h2>
+            <div class="canvas-container" id="transformedContainer">
+                <canvas id="transformedCanvas"></canvas>
+                <p class="placeholder" id="rightPlaceholder">等待上传图片…</p>
+            </div>
+            <div class="resize-handle"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>「我们永远无法确认，你我眼中的红色是否是同一种颜色。」</p>
+        <p class="footer-en">— The Inverted Spectrum, Qualia Philosophy</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
