@@ -184,6 +184,65 @@ export function initCubeScene(container, onMatrixChange, onEulerChange) {
     cubeGroup.add(createLabel('G', new THREE.Vector3(0, -labelDist, 0), '#114411'));
     cubeGroup.add(createLabel('B', new THREE.Vector3(0, 0, -labelDist), '#111144'));
 
+    // ========== 固定参考轴（世界空间，不旋转） ==========
+
+    /** 创建虚线轴 */
+    function createDashedLine(from, to, color) {
+        const dir = new THREE.Vector3().subVectors(to, from);
+        const len = dir.length();
+        const mid = new THREE.Vector3().addVectors(from, to).multiplyScalar(0.5);
+        const geom = new THREE.BufferGeometry().setFromPoints([from, to]);
+        const mat = new THREE.LineDashedMaterial({
+            color,
+            transparent: true,
+            opacity: 0.4,
+            dashSize: 0.2,
+            gapSize: 0.1,
+        });
+        const line = new THREE.Line(geom, mat);
+        line.computeLineDistances();
+        return line;
+    }
+
+    function createFixedLabel(text, position, color) {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = color;
+        ctx.font = 'bold 48px "Courier New", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, size / 2, size / 2);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.minFilter = THREE.LinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+
+        const spriteMat = new THREE.SpriteMaterial({
+            map: texture,
+            transparent: true,
+            opacity: 0.5,
+            depthTest: false,
+            depthWrite: false,
+        });
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.position.copy(position);
+        sprite.scale.set(0.45, 0.45, 1);
+        return sprite;
+    }
+
+    // 固定虚线轴（正负都有，半透明）
+    scene.add(createDashedLine(nX, pX, 0xff6666));
+    scene.add(createDashedLine(nY, pY, 0x66ff66));
+    scene.add(createDashedLine(nZ, pZ, 0x6699ff));
+
+    // 固定轴标签（暗色小字）
+    scene.add(createFixedLabel('R', new THREE.Vector3(labelDist, 0, 0), '#883333'));
+    scene.add(createFixedLabel('G', new THREE.Vector3(0, labelDist, 0), '#338833'));
+    scene.add(createFixedLabel('B', new THREE.Vector3(0, 0, labelDist), '#333388'));
+
     // ========== 交互：拖拽旋转（Euler 角度，不再用四元数累乘） ==========
 
     const canvas = renderer.domElement;
